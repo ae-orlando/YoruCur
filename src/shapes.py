@@ -1,52 +1,20 @@
 #!/usr/bin/env python3
-"""Shapes manifest for Yoru Cursor theme.
+"""Shapes manifest for the Yoru Cursor theme.
 
-see README
+Shape names, aliases, hotspots, and animation frames come from Bibata Modern
+Classic v2.0.7 (GPL-3.0-or-later).  The pointer (``left_ptr``) is replaced by
+the Hyprland logo PNGs in ``src/logo``.  ``all-resize`` is an extra alias for
+the Hyprland ``cursor-shape-v1`` protocol, which Bibata does not ship.
 """
 
 from __future__ import annotations
 
-from enum import show_flag_values
-
-DESIGN_SIZE = 24
 SIZES = (24, 32, 48, 64, 96)
 
-# Canonical shape -> hotspot in 24x24 shapes.
-SHAPES: dict[str, tuple[float, float]] = {
-    # Pointer & navigation
-    "default": (3, 1),
-    "context-menu": (5, 1),
-    "help": (5, 1),
-    "pointer": (10, 1),
-    "progress": (5, 1),
-    "wait": (12, 12),
-    # Selection
-    "cell": (12, 12),
-    "crosshair": (12, 12),
-    "text": (12, 12),
-    "vertical-text": (12, 12),
-    # Drag and drop
-    "alias": (5, 1),
-    "copy": (5, 1),
-    "move": (12, 12),
-    "not-allowed": (12, 12),
-    "grab": (13, 7),
-    "grabbing": (12, 6),
-    # resize
-    "ew-resize": (12, 12),
-    "ns-resize": (12, 12),
-    "nesw-resize": (12, 12),
-    "nwse-resize": (12, 12),
-    # zoome
-    "zoom-in": (10, 10),
-    "zoom-out": (10, 10),
-}
+LOGO_SHAPE = "left_ptr"
 
-# For the hyprland logo cursor pinter from src/logo
-LOGO_SHAPES = frozenset({"default"})
-
-# hotspots for logo PNGs
-LOGO_HOTSPOTS = {
+# Hotspots for the logo PNGs, keyed by pixel size.
+LOGO_HOTSPOTS: dict[int, tuple[int, int]] = {
     24: (3, 1),
     32: (4, 1),
     48: (6, 1),
@@ -54,163 +22,212 @@ LOGO_HOTSPOTS = {
     96: (12, 4),
 }
 
-# Canonical shape
+# Bibata Modern Classic canonical shapes (regular files in cursors/).
+CANONICAL = (
+    "X_cursor",
+    "bd_double_arrow",
+    "bottom_left_corner",
+    "bottom_right_corner",
+    "bottom_side",
+    "bottom_tee",
+    "center_ptr",
+    "circle",
+    "context-menu",
+    "copy",
+    "cross",
+    "crossed_circle",
+    "crosshair",
+    "dnd-ask",
+    "dnd-copy",
+    "dnd-link",
+    "dnd_no_drop",
+    "dotbox",
+    "fd_double_arrow",
+    "grabbing",
+    "hand1",
+    "hand2",
+    "left_ptr",
+    "left_ptr_watch",
+    "left_side",
+    "left_tee",
+    "link",
+    "ll_angle",
+    "lr_angle",
+    "move",
+    "pencil",
+    "plus",
+    "pointer-move",
+    "question_arrow",
+    "right_ptr",
+    "right_side",
+    "right_tee",
+    "sb_down_arrow",
+    "sb_h_double_arrow",
+    "sb_left_arrow",
+    "sb_right_arrow",
+    "sb_up_arrow",
+    "sb_v_double_arrow",
+    "tcross",
+    "top_left_corner",
+    "top_right_corner",
+    "top_side",
+    "top_tee",
+    "ul_angle",
+    "ur_angle",
+    "vertical-text",
+    "wait",
+    "wayland-cursor",
+    "xterm",
+    "zoom-in",
+    "zoom-out",
+)
+
+# Canonical shape -> aliases (relative symlinks in the XCursor theme).
 ALIASES: dict[str, tuple[str, ...]] = {
-    "default": (
-        "left_ptr",
-        "arrow",
-        "top_left_arrow",
-        "right_ptr",
-        "center_ptr",
-        "wayland-cursor",
-        "pencil",
-        "draft",
-        "draft_large",
-        "draft_small",
-        "dnd-none",
+    "X_cursor": (
+        "pirate", "x-cursor",
     ),
-    "context-menu": ("menu",),
-    "help": (
-        "question_arrow",
-        "quest",
-        "whats_this",
-        "left_ptr_help",
-        "dnd-ask",
-        "5c6cd98b3f3ebcb1f9c7f1c204630408",
-        "d9ce0ab605698f320427677b458ad60b",
+    "bd_double_arrow": (
+        "c7088f0f3e6c8088236ef8e1e3e70000", "nwse-resize", "size_fdiag",
     ),
-    "pointer": (
-        "hand2",
-        "pointer_hand",
-        "hand",
-        "9d800788f1b08800ae810202380a0822",
-        "e29285e634086352946a0e7090d73106",
+    "bottom_left_corner": (
+        "sw-resize",
     ),
-    "progress": (
-        "left_ptr_watch",
-        "half-busy",
-        "00000000000000020006000e7e9ffc3f",
-        "08e8e1c95fe2fc01f976f1e063a24ccd",
-        "3ecb610c1bf2410f44200f48c40d3599",
+    "bottom_right_corner": (
+        "se-resize",
     ),
-    "wait": ("watch",),
-    "cell": ("plus", "dotbox", "dot_box_mask", "draped_box", "target", "icon"),
-    "crosshair": (
-        "cross",
-        "cross_reverse",
-        "diamond_cross",
-        "tcross",
-        "color-picker",
-        "X_cursor",
-        "x-cursor",
-        "pirate",
+    "bottom_side": (
+        "s-resize",
     ),
-    "text": ("xterm", "ibeam"),
-    "vertical-text": (),
-    "alias": (
-        "link",
-        "dnd-link",
-        "3085a0e285430894940527032f8b26df",
-        "640fb0e74195791501fd1ed57b41487f",
-        "a2a266d0498c3104214a47bd64ab0fc8",
+    "bottom_tee": (),
+    "center_ptr": (),
+    "circle": (
+        "forbidden",
     ),
+    "context-menu": (),
     "copy": (
-        "dnd-copy",
-        "1081e37283d90000800003c07f3ef6bf",
-        "6407b0e94181790501fd1e167b474872",
+        "1081e37283d90000800003c07f3ef6bf", "6407b0e94181790501fd1e167b474872",
         "b66166c04f8c3109214a4fbd64a50fc8",
     ),
-    "move": (
-        "fleur",
-        "size_all",
-        "all-scroll",
-        "pointer-move",
-        "dnd-move",
-        "all-resize",
-        "4498f0e0c1937ffe01fd06f973665830",
-        "9081237383d90e509aa00f00170e968f",
+    "cross": (
+        "cross_reverse", "diamond_cross",
     ),
-    "not-allowed": (
-        "crossed_circle",
-        "forbidden",
-        "circle",
+    "crossed_circle": (
+        "03b6e0fcb3499374a867c041f52298f0", "not-allowed",
+    ),
+    "crosshair": (),
+    "dnd-ask": (),
+    "dnd-copy": (),
+    "dnd-link": (
+        "alias",
+    ),
+    "dnd_no_drop": (
         "no-drop",
-        "dnd_no_drop",
-        "03b6e0fcb3499374a867c041f52298f0",
     ),
-    "grab": ("hand1", "openhand"),
+    "dotbox": (
+        "dot_box_mask", "draped_box", "icon", "target",
+    ),
+    "fd_double_arrow": (
+        "fcf1c3c7cd4491d801f1e1c78f100000", "nesw-resize", "size_bdiag",
+    ),
     "grabbing": (
-        "closedhand",
-        "fcf21c00b30f7e3f83fe0dfd12e71cff",
+        "closedhand", "dnd-move", "dnd-none", "fcf21c00b30f7e3f83fe0dfd12e71cff",
     ),
-    "ew-resize": (
-        "sb_h_double_arrow",
-        "h_double_arrow",
-        "size_hor",
-        "size-hor",
-        "split_h",
-        "col-resize",
-        "e-resize",
+    "hand1": (
+        "grab", "openhand",
+    ),
+    "hand2": (
+        "9d800788f1b08800ae810202380a0822", "e29285e634086352946a0e7090d73106", "pointer",
+        "pointing_hand",
+    ),
+    "left_ptr": (
+        "arrow", "default", "top_left_arrow",
+    ),
+    "left_ptr_watch": (
+        "00000000000000020006000e7e9ffc3f", "08e8e1c95fe2fc01f976f1e063a24ccd",
+        "3ecb610c1bf2410f44200f48c40d3599", "progress",
+    ),
+    "left_side": (
         "w-resize",
-        "left_side",
-        "right_side",
-        "left_tee",
-        "right_tee",
-        "sb_left_arrow",
-        "sb_right_arrow",
-        "left-arrow",
-        "right-arrow",
-        "028006030e0e7ebffc7f7070c0600140",
-        "14fef782d02440884392942c1120523",
     ),
-    "ns-resize": (
-        "sb_v_double_arrow",
-        "v_double_arrow",
-        "double_arrow",
-        "size_ver",
-        "size-ver",
-        "split_v",
-        "row-resize",
-        "n-resize",
-        "s-resize",
-        "top_side",
-        "bottom_side",
-        "top_tee",
-        "bottom_tee",
-        "sb_up_arrow",
-        "sb_down_arrow",
-        "up-arrow",
+    "left_tee": (),
+    "link": (
+        "3085a0e285430894940527032f8b26df", "640fb0e74195791501fd1ed57b41487f",
+        "a2a266d0498c3104214a47bd64ab0fc8",
+    ),
+    "ll_angle": (),
+    "lr_angle": (),
+    "move": (
+        "4498f0e0c1937ffe01fd06f973665830", "9081237383d90e509aa00f00170e968f",
+        "all-resize", "all-scroll", "fleur", "size_all",
+    ),
+    "pencil": (
+        "draft",
+    ),
+    "plus": (
+        "cell",
+    ),
+    "pointer-move": (),
+    "question_arrow": (
+        "5c6cd98b3f3ebcb1f9c7f1c204630408", "d9ce0ab605698f320427677b458ad60b", "help",
+        "left_ptr_help", "whats_this",
+    ),
+    "right_ptr": (
+        "draft_large", "draft_small",
+    ),
+    "right_side": (
+        "e-resize",
+    ),
+    "right_tee": (),
+    "sb_down_arrow": (
         "down-arrow",
-        "00008160000006810000408080010102",
-        "2870a09082c103050810ffdffffe0204",
     ),
-    "nesw-resize": (
-        "fd_double_arrow",
-        "size_bdiag",
-        "ne-resize",
-        "sw-resize",
-        "top_right_corner",
-        "bottom_left_corner",
-        "ur_angle",
-        "ll_angle",
-        "fcf1c3c7cd4491d801f1e1c78f100000",
+    "sb_h_double_arrow": (
+        "028006030e0e7ebffc7f7070c0600140", "14fef782d02440884392942c1120523",
+        "col-resize", "ew-resize", "h_double_arrow", "size-hor", "size_hor", "split_h",
     ),
-    "nwse-resize": (
-        "bd_double_arrow",
-        "size_fdiag",
+    "sb_left_arrow": (
+        "left-arrow",
+    ),
+    "sb_right_arrow": (
+        "right-arrow",
+    ),
+    "sb_up_arrow": (
+        "up-arrow",
+    ),
+    "sb_v_double_arrow": (
+        "00008160000006810000408080010102", "2870a09082c103050810ffdffffe0204",
+        "double_arrow", "ns-resize", "row-resize", "size-ver", "size_ver", "split_v",
+        "v_double_arrow",
+    ),
+    "tcross": (
+        "color-picker",
+    ),
+    "top_left_corner": (
         "nw-resize",
-        "se-resize",
-        "top_left_corner",
-        "bottom_right_corner",
-        "ul_angle",
-        "lr_angle",
-        "c7088f0f3e6c8088236ef8e1e3e70000",
+    ),
+    "top_right_corner": (
+        "ne-resize",
+    ),
+    "top_side": (
+        "n-resize",
+    ),
+    "top_tee": (),
+    "ul_angle": (),
+    "ur_angle": (),
+    "vertical-text": (),
+    "wait": (
+        "watch",
+    ),
+    "wayland-cursor": (),
+    "xterm": (
+        "ibeam", "text",
     ),
     "zoom-in": (),
     "zoom-out": (),
 }
 
-# hyprland cursor-shape-v1 protocol names
+# Hyprland cursor-shape-v1 protocol names.
 PROTOCOL_SHAPES = (
     "default",
     "context-menu",
@@ -252,8 +269,8 @@ PROTOCOL_SHAPES = (
 
 
 def resolve(name: str) -> str | None:
-    """Returns the canonical shape that owns *name*, or None."""
-    if name in SHAPES:
+    """Return the canonical shape that owns *name*, or None."""
+    if name in CANONICAL:
         return name
     for target, aliases in ALIASES.items():
         if name in aliases:
@@ -262,18 +279,23 @@ def resolve(name: str) -> str | None:
 
 
 def name_map() -> dict[str, str]:
-    """Returns every cursor name -> canonical shape."""
-    result = {name: name for name in SHAPES}
-
+    """Return every cursor name mapped to its canonical shape."""
+    result = {name: name for name in CANONICAL}
     for target, aliases in ALIASES.items():
         result.update({alias: target for alias in aliases})
     return result
 
 
 def check() -> None:
-    seen: dict[str, str] = {name: name for name in SHAPES}
+    if set(ALIASES) != set(CANONICAL):
+        raise SystemExit("ALIASES keys must match CANONICAL exactly")
+    seen: dict[str, str] = {}
+    for shape in CANONICAL:
+        if shape in seen:
+            raise SystemExit(f"duplicate canonical shape: {shape}")
+        seen[shape] = shape
     for target, aliases in ALIASES.items():
-        if target not in SHAPES:
+        if target not in seen:
             raise SystemExit(f"alias target is not canonical: {target}")
         for alias in aliases:
             if alias in seen:
@@ -282,12 +304,16 @@ def check() -> None:
     missing = [name for name in PROTOCOL_SHAPES if name not in seen]
     if missing:
         raise SystemExit("protocol names not covered: " + ", ".join(missing))
-    for name, (x, y) in SHAPES.items():
-        if not (0 <= x < DESIGN_SIZE and 0 <= y < DESIGN_SIZE):
-            raise SystemExit(f"hotspot out of range for {name}: {(x, y)}")
+    if LOGO_SHAPE not in CANONICAL:
+        raise SystemExit(f"logo shape is not canonical: {LOGO_SHAPE}")
+    if set(LOGO_HOTSPOTS) != set(SIZES):
+        raise SystemExit("LOGO_HOTSPOTS must define exactly the configured SIZES")
+    for size, (x, y) in LOGO_HOTSPOTS.items():
+        if not (0 <= x < size and 0 <= y < size):
+            raise SystemExit(f"logo hotspot out of range for {size}px: {(x, y)}")
     print(
-        f"{len(SHAPES)} canonical shapes, "
-        f"{len(seen) - len(SHAPES)} aliases, "
+        f"{len(CANONICAL)} canonical shapes, "
+        f"{len(seen) - len(CANONICAL)} aliases, "
         f"{len(seen)} names total"
     )
 

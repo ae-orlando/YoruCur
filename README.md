@@ -11,12 +11,54 @@ rice somthing that starts with `Yoru`, the name of Mihawk's blade from _**One pi
 And by the way checkout [HyprYoru](https://github.com/ae-orlando/HyprYoru) and [YoruNeovim](https://github.com/ae-orlando/YoruNeovim), my `neovim config`. They're amazing.🙂‍↕️
 
 ## Overview
-Hotspots are expressed in the 24x24 design space.  build.py scales them
-for SVG shapes and uses the hand-tuned per-size values for the upstream
-logo PNGs.
 
-Each canonical shape owns one SVG in ``src/svg`` (``default`` uses the
-logo PNGs instead) and is compiled to both XCursor and HyprCursor
-files.  Aliases become relative symlinks in the XCursor theme and
-``define_override`` lines in the HyprCursor theme.
+Cursor geometry, hotspots, aliases, and the `wait`/`progress` animations come
+from Bibata Modern Classic v2.0.7.  `src/build.py` recolors the Bibata PNGs
+to the Yoru gradient (`#00CFBF` → `#0099E2`): the dark body and monochrome
+shapes become the gradient, colored badges and corner wedges become the same
+gradient, and spinner slices map to four Yoru accent tones.  White outlines
+and glyphs stay white.
+
+The pointer (`left_ptr`, aliased as `default`, `arrow`, `top_left_arrow`) is
+built from the Hyprland logo PNGs in `src/logo/`, keeping its per-size
+hotspots.  `progress` remains Bibata's arrow plus spinner, and `wait` is
+Bibata's spinner.
+
+`src/shapes.py` is the manifest: 56 canonical shapes and 90 aliases (146 names),
+covering every Hyprland `cursor-shape-v1` shape, including the extra
+`all-resize` alias of `move`.  `src/theme/` holds metadata and the theme
+README copied into the build.
+
+## Build
+
+Requirements:
+
+- Bibata Modern Classic cursors (Arch: `bibata-cursor-theme-bin`), expected at
+  `/usr/share/icons/Bibata-Modern-Classic/cursors` (override with
+  `--bibata-dir`)
+- `xcur2png`, `xcursorgen` (Arch: `xorg-xcursorgen`), `hyprcursor-util`
+  (Arch: `hyprcursor`)
+- Python 3 with Pillow and numpy
+
+```bash
+python3 src/build.py
+# writes dist/yoru_cursor_theme/
+```
+
+The build validates the manifest against the installed Bibata cursors, recolors
+the extracted PNGs, builds XCursor files at 24/32/48/64/96px, creates alias
+symlinks, compiles HyprCursor `.hlc` files from the XCursor set, and copies the
+licenses and theme metadata.  Sync to HyprYoru by replacing
+`~/Dev/dotfiles/cursors/yoru_cursor_theme` with `dist/yoru_cursor_theme`.
+
+## Credits and license
+
+- Shapes, hotspots, aliases, and animations are based on
+  [Bibata Cursor](https://github.com/ful1e5/Bibata_Cursor) (Bibata Modern
+  Classic v2.0.7) by Abdulkaiz Khatri (ful1e5), licensed GPL-3.0-or-later.
+  The recolored derivatives remain GPL-3.0-or-later; see `LICENSE` and
+  `src/bibata/LICENSE`.
+- The pointer logo comes from
+  [hyprcow/hyprland_theme](https://github.com/hyprcow/hyprland_theme) by
+  JBluemchen80, MIT licensed; see `src/logo/LICENSE`.
 
