@@ -51,8 +51,10 @@ python3 src/build.py
 The build validates the manifest against the installed Bibata cursors, recolors
 the extracted PNGs, builds XCursor files at 16/20/22/24/28/32/40/48/56/64/72/80/88/96px,
 creates alias symlinks, compiles HyprCursor `.hlc` files from the XCursor set,
-and copies the licenses and theme metadata.  Sync to HyprYoru by replacing
-`~/Dev/dotfiles/cursors/yoru_cursor_theme` with `dist/yoru_cursor_theme`.
+and copies the licenses and theme metadata.  Sync to
+[HyprYoru](https://github.com/ae-orlando/HyprYoru) by replacing
+`cursors/yoru_cursor_theme` in your HyprYoru checkout with
+`dist/yoru_cursor_theme`.
 
 ## Credits and license
 
