@@ -8,6 +8,8 @@ matching ones for consistency. Thus `yorucur` was born.
 Incase you're wondering about the name, well... I call almost everything built for my hyprland
 rice somthing that starts with `Yoru`, the name of Mihawk's blade from _**One piece**_
 
+The cursor shpae are exactly like the ones in [Bibata cursor theme](https://github.com/ful1e5/Bibata_Cursor). Only difference is the main mouse pointer is the`hyprland` water drop-like log and the shapes colors are matched to it.
+
 And by the way checkout [HyprYoru](https://github.com/ae-orlando/HyprYoru) and [YoruNeovim](https://github.com/ae-orlando/YoruNeovim), my `neovim config`. They're amazing.🙂‍↕️
 
 ## Overview
@@ -68,3 +70,4 @@ and copies the licenses and theme metadata.  Sync to
   [hyprcow/hyprland_theme](https://github.com/hyprcow/hyprland_theme) by
   JBluemchen80, MIT licensed; see `src/logo/LICENSE`.
 
+TL;DR: Well this is just a Bibata Cursor  Theme with difference colors and hyprland logo pointer which is pretty slick
