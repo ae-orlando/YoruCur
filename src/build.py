@@ -30,6 +30,9 @@ from shapes import (  # noqa: E402
     LOGO_HOTSPOTS,
     LOGO_SHAPE,
     SIZES,
+    SVG_CANVAS,
+    SVG_HOTSPOTS,
+    SVG_SHAPES,
     check,
 )
 
@@ -37,7 +40,9 @@ DEFAULT_BIBATA_DIR = Path("/usr/share/icons/Bibata-Modern-Classic/cursors")
 DEFAULT_OUTPUT = ROOT_DIR / "dist" / "yoru_cursor_theme"
 LOGO_DIR = ROOT_DIR / "src" / "logo"
 THEME_SRC_DIR = ROOT_DIR / "src" / "theme"
-LICENSE_GPL = ROOT_DIR / "src" / "bibata" / "LICENSE"
+BIBATA_DIR = ROOT_DIR / "src" / "bibata"
+SVG_DIR = BIBATA_DIR / "svg"
+LICENSE_GPL = BIBATA_DIR / "LICENSE"
 LICENSE_LOGO = LOGO_DIR / "LICENSE"
 
 # Yoru logo gradient endpoints.
@@ -54,7 +59,76 @@ SPINNER_ANCHORS = (
     (np.array([192, 64, 29], dtype=np.float32), np.array([0, 102, 168], dtype=np.float32)),
 )
 SPINNER_SHAPES = frozenset({"wait", "left_ptr_watch"})
-EXTRA_ALIASES = {"all-resize"}
+# Aliases in shapes.py that are not part of Bibata's XCursor theme.
+EXTRA_ALIASES = {
+    "all-resize",
+    "based_arrow_down",
+    "based_arrow_up",
+    "bogosity",
+    "boat",
+    "box_spiral",
+    "clock",
+    "coffee_mug",
+    "dnd-help",
+    "dnd-no-drop",
+    "dot",
+    "down",
+    "down_arrow",
+    "exchange",
+    "gobbler",
+    "gumby",
+    "half-busy",
+    "hand",
+    "heart",
+    "iron_cross",
+    "kill",
+    "left",
+    "left_arrow",
+    "leftbutton",
+    "man",
+    "middle_finger",
+    "middlebutton",
+    "mouse",
+    "pen",
+    "pipette",
+    "right",
+    "right_arrow",
+    "rightbutton",
+    "rock_and_roll",
+    "rtl_logo",
+    "sailboat",
+    "shuttle",
+    "size-bdiag",
+    "size-fdiag",
+    "sizing",
+    "skull",
+    "spider",
+    "spraycan",
+    "star",
+    "top_right_arrow",
+    "trek",
+    "umbrella",
+    "up",
+    "up_arrow",
+    "zoom_in",
+    "zoom_out",
+    "03b6e0fcb3499374a867d041f52298f0",
+    "0426c94ea35c87780ff01dc239897213",
+    "043a9f68147c53184671403ffa811cc5",
+    "048008013003cff3c00c801001200000",
+    "0876e1c15ff2fc01f906f1c363074c0f",
+    "08ffe1cb5fe6fc01f906f1c063814ccf",
+    "08ffe1e65f80fcfdf9fff11263e74c48",
+    "14fef782d02440884392942c11205230",
+    "208530c400c041818281048008011002",
+    "38c5dff7c7b8962045400281044508d2",
+    "50585d75b494802d0151028115016902",
+    "5aca4d189052212118709018842178c0",
+    "9116a3ea924ed2162ecab71ba103b17f",
+    "c07385c7190e701020ff7ffffd08103c",
+    "f41c0e382c94c0958e07017e42b00462",
+    "f41c0e382c97c0938e07017e42800402",
+}
 
 # One entry parsed from an xcur2png xcursorgen config.
 XCursorEntry = tuple[int, int, int, Path, str]
@@ -75,7 +149,7 @@ def run(cmd: list[str], *, cwd: Path | None = None) -> subprocess.CompletedProce
 
 
 def require_tools() -> None:
-    missing = [tool for tool in ("xcur2png", "xcursorgen", "hyprcursor-util")
+    missing = [tool for tool in ("xcur2png", "xcursorgen", "hyprcursor-util", "rsvg-convert")
                if shutil.which(tool) is None]
     if missing:
         raise BuildError("missing required tools: " + ", ".join(missing))
@@ -90,7 +164,7 @@ def verify_bibata_dir(bibata_dir: Path) -> None:
     actual_canonical = {
         p.name for p in bibata_dir.iterdir() if p.is_file() and not p.is_symlink()
     }
-    expected_canonical = set(CANONICAL)
+    expected_canonical = set(CANONICAL) - set(SVG_SHAPES)
     if actual_canonical != expected_canonical:
         missing = sorted(expected_canonical - actual_canonical)
         extra = sorted(actual_canonical - expected_canonical)
@@ -240,14 +314,77 @@ def build_bibata_shape(
     return len(entries)
 
 
+def build_svg_shape(
+    shape: str, cursors_dir: Path, work_dir: Path
+) -> int:
+    source_svg = SVG_DIR / f"{shape}.svg"
+    if not source_svg.is_file():
+        raise BuildError(f"missing SVG source: {source_svg}")
+
+    # Apply Bibata's Modern Classic token palette before rasterizing.
+    svg_text = source_svg.read_text()
+    for token, replacement in (
+        ("#00FF00", "#000000"),
+        ("#0000FF", "#FFFFFF"),
+        ("#FF0000", "#000000"),
+    ):
+        svg_text = svg_text.replace(token, replacement)
+    svg_path = work_dir / "svg" / f"{shape}.svg"
+    svg_path.parent.mkdir(parents=True, exist_ok=True)
+    svg_path.write_text(svg_text)
+
+    recolored_dir = work_dir / "recolored" / shape
+    recolored_dir.mkdir(parents=True, exist_ok=True)
+    raw_dir = work_dir / "svg-png"
+    raw_dir.mkdir(parents=True, exist_ok=True)
+
+    config_lines = ["#size\txhot\tyhot\tPath to PNG image\tdelay"]
+    hotspot_x, hotspot_y = SVG_HOTSPOTS[shape]
+    for size in SIZES:
+        raw_png = raw_dir / f"{shape}_{size}.png"
+        run([
+            "rsvg-convert",
+            "-w", str(size),
+            "-h", str(size),
+            "-o", str(raw_png),
+            str(svg_path),
+        ])
+        image = Image.open(raw_png)
+        if image.size != (size, size):
+            raise BuildError(
+                f"{shape}: rsvg-convert produced {image.size}, expected {(size, size)}"
+            )
+        output_png = recolored_dir / f"{shape}_{size}.png"
+        recolor_image(image, spinner=False).save(output_png, format="PNG")
+        xhot = int(hotspot_x * size / SVG_CANVAS)
+        yhot = int(hotspot_y * size / SVG_CANVAS)
+        config_lines.append(f"{size}\t{xhot}\t{yhot}\t{output_png}\t40")
+
+    conf_path = work_dir / "conf" / f"{shape}.conf"
+    conf_path.parent.mkdir(parents=True, exist_ok=True)
+    conf_path.write_text("\n".join(config_lines) + "\n")
+    run(["xcursorgen", str(conf_path), str(cursors_dir / shape)])
+    return len(SIZES)
+
+
 def build_logo_shape(cursors_dir: Path, work_dir: Path) -> None:
+    base_png = LOGO_DIR / f"hyprland_logo_cursor{max(SIZES)}.png"
+    if not base_png.is_file():
+        raise BuildError(f"missing logo base source image: {base_png}")
+    generated_dir = work_dir / "logo"
     config_lines = []
     for size in SIZES:
-        png = (LOGO_DIR / f"hyprland_logo_cursor{size}.png").resolve()
+        png = LOGO_DIR / f"hyprland_logo_cursor{size}.png"
         if not png.is_file():
-            raise BuildError(f"missing logo source image: {png}")
+            generated_dir.mkdir(parents=True, exist_ok=True)
+            with Image.open(base_png) as image:
+                resized = image.convert("RGBA").resize(
+                    (size, size), Image.Resampling.LANCZOS
+                )
+            png = generated_dir / f"hyprland_logo_cursor{size}.png"
+            resized.save(png, format="PNG")
         xhot, yhot = LOGO_HOTSPOTS[size]
-        config_lines.append(f"{size} {xhot} {yhot} {png} 50")
+        config_lines.append(f"{size} {xhot} {yhot} {png.resolve()} 50")
     conf_path = work_dir / "conf" / f"{LOGO_SHAPE}.conf"
     conf_path.parent.mkdir(parents=True, exist_ok=True)
     conf_path.write_text("\n".join(config_lines) + "\n")
@@ -353,6 +490,8 @@ def build(bibata_dir: Path, output_dir: Path) -> None:
         for shape in CANONICAL:
             if shape == LOGO_SHAPE:
                 build_logo_shape(cursors_dir, work_dir)
+            elif shape in SVG_SHAPES:
+                total_images += build_svg_shape(shape, cursors_dir, work_dir)
             else:
                 total_images += build_bibata_shape(shape, bibata_dir, cursors_dir, work_dir)
         alias_count = create_aliases(cursors_dir)
