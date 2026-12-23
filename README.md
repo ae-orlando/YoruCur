@@ -42,12 +42,14 @@ README copied into the build.
 
 Requirements:
 
-- Bibata Modern Classic cursors (Arch: `bibata-cursor-theme-bin`), expected at
-  `/usr/share/icons/Bibata-Modern-Classic/cursors` (override with
-  `--bibata-dir`)
-- `xcur2png`, `xcursorgen` (Arch: `xorg-xcursorgen`), `hyprcursor-util`
-  (Arch: `hyprcursor`), `rsvg-convert` (Arch: `librsvg`)
-- Python 3 with Pillow and numpy
+| Requirement | Arch package | Purpose |
+| --- | --- | --- |
+| Bibata Modern Classic cursors | `bibata-cursor-theme-bin` (AUR) | Source shapes; expected at `/usr/share/icons/Bibata-Modern-Classic/cursors` (override with `--bibata-dir`) |
+| `xcur2png` | `xcur2png` | Extract source PNGs from Bibata XCursors |
+| `xcursorgen` | `xorg-xcursorgen` | Build XCursor files |
+| `hyprcursor-util` | `hyprcursor` | Compile `.hlc` HyprCursor files |
+| `rsvg-convert` | `librsvg` | Render SVG-only shapes (`person`, `pin`) |
+| Python 3, Pillow, numpy | `python`, `python-pillow`, `python-numpy` | Recolor and build the theme |
 
 ```bash
 python3 src/build.py
