@@ -36,6 +36,10 @@ README copied into the build.
 
 ## Build
 
+> [!IMPORTANT]
+> You must have `Bibata clasic cursor theme` installed as it is needed to 
+> source the shapes if you are building from this source.
+
 Requirements:
 
 - Bibata Modern Classic cursors (Arch: `bibata-cursor-theme-bin`), expected at
