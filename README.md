@@ -19,7 +19,7 @@ to expect at a glance gut I did a shady job.
 The shapes look exactly like the `Bibata Cursor theme` shapes except for the different colors
 and `hypland` shaped pointer.
 
-![Cursor Theme Showcase image](./assets/Yoru Cursor Showcase Board.png)
+![Cursor Theme Showcase image](./assets/Yoru_Cursor_Showcase_Board.png)
 
 ## Overview
 
