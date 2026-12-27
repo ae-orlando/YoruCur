@@ -12,6 +12,15 @@ The cursor shpae are exactly like the ones in [Bibata cursor theme](https://gith
 
 And by the way checkout [HyprYoru](https://github.com/ae-orlando/HyprYoru) and [YoruNeovim](https://github.com/ae-orlando/YoruNeovim), my `neovim config`. They're amazing.🙂‍↕️
 
+## Showcase
+
+I used AI to generate the image showcasing the cursor theme to give you a glimpse of what
+to expect at a glance gut I did a shady job.
+The shapes look exactly like the `Bibata Cursor theme` shapes except for the different colors
+and `hypland` shaped pointer.
+
+![Cursor Theme Showcase image](./assets/Yoru Cursor Showcase Board.png)
+
 ## Overview
 
 Cursor geometry, hotspots, aliases, and the `wait`/`progress` animations come
