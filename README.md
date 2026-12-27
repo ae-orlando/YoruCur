@@ -19,7 +19,8 @@ from Bibata Modern Classic v2.0.7.  `src/build.py` recolors the Bibata PNGs
 to the Yoru gradient (`#00CFBF` → `#0099E2`): the dark body and monochrome
 shapes become the gradient, colored badges and corner wedges become the same
 gradient, and spinner slices map to four Yoru accent tones.  White outlines
-and glyphs stay white.
+and glyphs stay white.  `crossed_circle` (`not-allowed`) is left unrecolored:
+it keeps Bibata's original red disc and pixel-identical white ring and X.
 
 The pointer (`left_ptr`, aliased as `default`, `arrow`, `top_left_arrow`) is
 built from the Hyprland logo PNGs in `src/logo/`.  The five supplied sizes keep

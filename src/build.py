@@ -59,6 +59,10 @@ SPINNER_ANCHORS = (
     (np.array([192, 64, 29], dtype=np.float32), np.array([0, 102, 168], dtype=np.float32)),
 )
 SPINNER_SHAPES = frozenset({"wait", "left_ptr_watch"})
+# Shapes whose Bibata artwork is used untouched.  crossed_circle is already a
+# red disc with a white ring and white X; skipping recolor keeps that border
+# and glyph pixel-identical while leaving the fill red instead of the gradient.
+PASSTHROUGH_SHAPES = frozenset({"crossed_circle"})
 # Aliases in shapes.py that are not part of Bibata's XCursor theme.
 EXTRA_ALIASES = {
     "all-resize",
@@ -302,9 +306,12 @@ def build_bibata_shape(
 
     config_lines = ["#size\txhot\tyhot\tPath to PNG image\tdelay"]
     for index, (size, xhot, yhot, png, delay) in enumerate(entries):
-        image = Image.open(png)
         output_png = recolored_dir / f"{shape}_{index:03d}.png"
-        recolor_image(image, spinner=spinner).save(output_png, format="PNG")
+        if shape in PASSTHROUGH_SHAPES:
+            shutil.copy2(png, output_png)
+        else:
+            image = Image.open(png)
+            recolor_image(image, spinner=spinner).save(output_png, format="PNG")
         config_lines.append(f"{size}\t{xhot}\t{yhot}\t{output_png}\t{delay}")
 
     conf_path = work_dir / "conf" / f"{shape}.conf"

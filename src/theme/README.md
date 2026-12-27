@@ -6,8 +6,10 @@ Complete cursor theme generated from
 Cursor shapes, aliases, hotspots, and the `wait` / `progress` animations are
 based on [Bibata Cursor](https://github.com/ful1e5/Bibata_Cursor)
 (Bibata Modern Classic v2.0.7) by Abdulkaiz Khatri (ful1e5), recolored to the
-Yoru teal-to-blue gradient. Bibata is licensed under GPL-3.0-or-later; see
-`LICENSE`. The recolored artwork, including Bibata's SVG-only `person` and
+Yoru teal-to-blue gradient; `crossed_circle` (`not-allowed`) keeps Bibata's
+original red disc with its white ring and X. Bibata is licensed under
+GPL-3.0-or-later; see `LICENSE`. The recolored artwork, including Bibata's
+SVG-only `person` and
 `pin` shapes, is distributed under the same license.
 
 The pointer (`left_ptr`, plus aliases `default`, `arrow`, and
